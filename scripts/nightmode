@@ -1,0 +1,15 @@
+#!/bin/bash
+out=$(gammastep -p 2>&1)
+if [ -z "$out" ]; then
+  echo "COLOR OFF"
+  exit 0
+fi
+period=$(printf "%s\n" "$out" | sed -n "s/.*Period: *//p")
+temp=$(printf "%s\n" "$out" | sed -n "s/.*Color temperature: *//p")
+case "$period" in
+  *Night*)      label="NIGHT" ;;
+  *Day*)        label="DAY" ;;
+  *Transition*) label="TRANSITION" ;;
+  *)            label="COLOR" ;;
+esac
+printf "%s %s\n" "$label" "${temp:-?K}"

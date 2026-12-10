@@ -1,0 +1,13 @@
+#!/bin/bash
+# 用法: brightness +5 | -5 | 40
+CUR=$(sudo -n ddcutil getvcp 10 2>/dev/null | sed -n "s/.*current value = *\([0-9]*\).*/\1/p")
+[ -z "$CUR" ] && { notify-send -u critical "亮度调节失败" "ddcutil 读不到显示器"; exit 1; }
+case "$1" in
+  +*) NEW=$((CUR + ${1#+})) ;;
+  -*) NEW=$((CUR - ${1#-})) ;;
+  *)  NEW=$1 ;;
+esac
+[ "$NEW" -lt 5 ]   && NEW=5
+[ "$NEW" -gt 100 ] && NEW=100
+sudo -n ddcutil setvcp 10 "$NEW" >/dev/null 2>&1
+notify-send -t 1200 -a "亮度" "亮度 ${NEW}%" >/dev/null 2>&1

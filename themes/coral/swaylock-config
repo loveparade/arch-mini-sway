@@ -1,0 +1,22 @@
+color=071a2b
+inside-color=071a2b
+inside-clear-color=071a2b
+inside-ver-color=071a2b
+inside-wrong-color=071a2b
+line-color=1a3550
+ring-color=e08b74
+ring-clear-color=8fd4f0
+ring-ver-color=e08b74
+ring-wrong-color=f0b998
+key-hl-color=e08b74
+bs-hl-color=f0b998
+separator-color=00000000
+text-color=f0e2dc
+text-clear-color=f0e2dc
+text-ver-color=f0e2dc
+text-wrong-color=f0b998
+font=Noto Sans
+font-size=28
+indicator-radius=150
+indicator-thickness=12
+show-failed-attempts

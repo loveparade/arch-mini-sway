@@ -1,0 +1,18 @@
+#!/bin/bash
+swaymsg -t get_outputs -r 2>/dev/null | python3 -c "
+import json, sys
+try:
+    outs = json.load(sys.stdin)
+except Exception:
+    sys.exit(0)
+for o in outs:
+    cm = o.get(\"current_mode\") or {}
+    if not cm or not o.get(\"active\"):
+        continue
+    w, h, r = cm.get(\"width\"), cm.get(\"height\"), int(cm.get(\"refresh\", 0) / 1000)
+    scale = o.get(\"scale\", 1)
+    rect = o.get(\"rect\", {})
+    logical = f\"{rect.get(\"width\")}x{rect.get(\"height\")}\"
+    print(f\"{w}x{h}@{r}Hz  (逻辑 {logical} @ {scale}x)\")
+    break
+"

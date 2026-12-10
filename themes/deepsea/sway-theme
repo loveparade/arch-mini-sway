@@ -1,0 +1,8 @@
+client.focused          #5eacd8 #0a3a5c #d6e8f6 #5eacd8 #0a3a5c
+client.focused_inactive #2a4a66 #12324f #a9c1d6 #2a4a66 #12324f
+client.unfocused        #1a3550 #0d2a44 #7d9dba #1a3550 #0d2a44
+client.urgent           #cf8b80 #3a2222 #ffe7e0 #cf8b80 #3a2222
+gaps inner 6
+gaps outer 14
+smart_gaps on
+smart_borders on

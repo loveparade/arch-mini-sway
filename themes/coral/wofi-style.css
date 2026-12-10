@@ -1,0 +1,33 @@
+window {
+    margin: 0px;
+    border: 1px solid rgba(224, 139, 116, 0.4);
+    border-radius: 14px;
+    background-color: rgba(8, 28, 46, 0.95);
+    font-family: "Noto Sans", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px;
+}
+
+#input {
+    margin: 12px 14px 8px 14px;
+    padding: 9px 13px;
+    border: 1px solid rgba(224, 139, 116, 0.3);
+    border-radius: 10px;
+    color: #f7e7e0;
+    background-color: rgba(22, 48, 70, 0.9);
+}
+#input:focus { border-color: rgba(224, 139, 116, 0.7); }
+
+#inner-box { margin: 4px 10px 12px 10px; background: transparent; }
+#outer-box { margin: 0; padding: 0; background: transparent; }
+#scroll { margin: 0; }
+
+#entry { padding: 8px 12px; border-radius: 8px; }
+#entry:selected, #entry:focus {
+    background: rgba(224, 139, 116, 0.22);
+    border-left-width: 3px;
+    border-left-style: solid;
+    border-left-color: #e08b74;
+}
+#text { color: #cdbfba; }
+#text:selected { color: #fff2ea; }
+#img { margin-right: 8px; }

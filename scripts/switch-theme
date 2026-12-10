@@ -1,0 +1,30 @@
+#!/bin/bash
+# 用法: switch-theme deepsea|coral
+set -e
+T="$1"
+D="$HOME/.config/theme-presets/$T"
+if [ ! -d "$D" ]; then
+  echo "可用主题: $(ls ~/.config/theme-presets | tr '\n' ' ')"
+  exit 1
+fi
+
+mkdir -p ~/.config/waybar ~/.config/wofi ~/.config/foot ~/.config/mako ~/.config/swaylock
+cp "$D/waybar-style.css" ~/.config/waybar/style.css
+cp "$D/wofi-style.css"   ~/.config/wofi/style.css
+cp "$D/wofi-config"      ~/.config/wofi/config
+cp "$D/mako-config"      ~/.config/mako/config
+cp "$D/swaylock-config"  ~/.config/swaylock/config
+
+if [ -f "$D/fonts.conf" ]; then
+  . "$D/fonts.conf"
+  "$HOME/.local/bin/apply_fonts.py" \
+    "${UI_FONT:-Inter}" "${MONO_FONT:-Noto Sans Mono}" \
+    "${FOOT_FONT:-Noto Sans Mono}" "${FOOT_SIZE:-11}"
+fi
+
+"$HOME/.local/bin/apply_theme.py" "$D"
+
+swaymsg reload >/dev/null 2>&1 || true
+"$HOME/.local/bin/restart-waybar"
+pkill -x mako 2>/dev/null; sleep 0.5; nohup setsid mako >/dev/null 2>&1 &
+echo "已切换主题: $T（waybar / wofi / foot / sway / mako / swaylock / 字体）"

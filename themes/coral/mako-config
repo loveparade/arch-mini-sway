@@ -1,0 +1,15 @@
+background-color=#071a2b
+text-color=#f0e2dc
+border-color=#e08b74
+border-size=2
+border-radius=10
+padding=12
+margin=12
+width=380
+font=Noto Sans 11
+default-timeout=8000
+max-icon-size=48
+progress-color=over #17374f
+[urgency=high]
+border-color=#f0b998
+default-timeout=0

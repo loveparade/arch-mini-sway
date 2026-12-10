@@ -1,0 +1,66 @@
+* {
+    font-family: "Inter", "Noto Sans CJK SC", sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(8, 28, 46, 0.62);
+    color: #f0e2dc;
+    border-bottom: 1px solid rgba(224, 139, 116, 0.22);
+}
+
+#workspaces { margin: 0 6px; }
+#workspaces button {
+    padding: 0 10px;
+    margin: 4px 2px;
+    color: #8f9bab;
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+}
+#workspaces button:hover {
+    background: rgba(224, 139, 116, 0.16);
+    color: #f7e7e0;
+}
+#workspaces button.focused,
+#workspaces button.active {
+    background: rgba(224, 139, 116, 0.24);
+    color: #ffd9c8;
+    box-shadow: inset 0 -2px 0 #e08b74;
+}
+#workspaces button.urgent {
+    background: rgba(240, 185, 152, 0.4);
+    color: #2a1414;
+}
+
+#window { color: #a8b4bf; margin: 0 10px; }
+
+#clock, #cpu, #memory, #network, #pulseaudio, #tray, #bluetooth, #mpris, #custom-nightmode {
+    padding: 0 8px;
+    margin: 3px 0;
+    border-radius: 8px;
+    background: transparent;
+}
+
+#clock { color: #f2b39c; font-weight: 600; }
+#mpris { color: #f0e2dc; }
+#pulseaudio { color: #9be3cf; }
+#pulseaudio.muted { color: #6a7b88; }
+#network { color: #8fd4f0; }
+#network.disconnected { color: #f0b998; }
+#cpu { color: #e8c07d; }
+#memory { color: #a9c8e8; }
+#bluetooth { color: #8fd4f0; }
+#bluetooth.off, #bluetooth.disabled { color: #6a7b88; }
+#bluetooth.connected { color: #9be3cf; }
+#tray { padding: 0 8px; }
+
+#custom-nightmode { color: #a9c8e8; }
+
+/* 数值模块用等宽字体，保证补位空格与数字同宽 */
+#cpu, #memory, #pulseaudio, #custom-nightmode {
+    font-family: "Sarasa Mono SC", "Noto Sans Mono CJK SC", monospace;
+}

@@ -124,6 +124,7 @@ fish 不读 `/etc/profile.d`，所以代理和 PATH 在 `~/.config/fish/config.f
 | `configs/waybar/config` | waybar 模块布局（JSON） |
 | `configs/foot/foot.ini` | foot 终端（含 FOOT-COLORS 标记块） |
 | `configs/fish/config.fish` | fish 基础配置（代理 / PATH / FISH-COLORS 块） |
+| `configs/fish/fish_prompt.fish` | 自定义 prompt（用户名 / 路径 / ⎇ 分支 / ➜） |
 | `configs/bashrc-snippet.sh` | `.bashrc` 里切换到 fish 的片段 |
 
 > **关于敏感信息**：仓库里**不包含** VPN 凭据、`~/.config/wayvnc/config`（含密码）、

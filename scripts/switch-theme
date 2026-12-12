@@ -22,6 +22,7 @@ if [ -f "$D/fonts.conf" ]; then
     "${FOOT_FONT:-Noto Sans Mono}" "${FOOT_SIZE:-11}"
 fi
 
+"$HOME/.local/bin/apply_fish_colors.py" "$D"
 "$HOME/.local/bin/apply_theme.py" "$D"
 
 swaymsg reload >/dev/null 2>&1 || true

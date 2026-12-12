@@ -27,7 +27,8 @@
 │   ├── foot-colors.ini     foot [colors-dark] 段
 │   ├── mako-config         通知样式
 │   ├── swaylock-config     锁屏样式
-│   └── fonts.conf          该主题的字体设定
+│   ├── fonts.conf          该主题的字体设定
+│   └── fish-colors.fish    fish shell 配色（26 个颜色变量）
 └── deepsea/    深海鲸    #5eacd8（基于壁纸水体色）
     └── （同上 8 个文件）
 ```
@@ -59,10 +60,36 @@ switch-theme deepsea    # 深海鲸
 | `switch-theme` | 一键切换全部 7 个部件（含字体） |
 | `apply_theme.py` | 更新 sway 主题块 + foot 配色块 |
 | `apply_fonts.py` | 更新 waybar 字体 + foot 字体字号 |
+| `apply_fish_colors.py` | 把预设的 fish 配色写入 `config.fish` 标记块 |
 | `restart-waybar` | 带 SWAYSOCK 的安全重启 |
 | `brightness` | DDC/CI 调显示器亮度（需 ddcutil） |
 | `nightmode` | 输出当前色温状态（供 waybar custom 模块用） |
 | `display-mode` | 输出当前显示模式（供 waybar custom 模块用） |
+
+## fish shell
+
+交互式 shell 自动切换到 fish（`~/.bashrc` 末尾判断，tty1 留给 sway 自启动）：
+
+```bash
+if command -v fish >/dev/null 2>&1 && [ "$(tty)" != "/dev/tty1" ]; then
+    exec fish
+fi
+```
+
+启用后登录 shell 仍是 bash（保证 sway 能起来），终端里则是 fish。
+
+**插件**（fisher 管理）：
+
+| 插件 | 作用 |
+|---|---|
+| `jorgebucaran/autopair.fish` | 括号引号自动配对 |
+| `franciscolourenco/done` | 长命令（>8s）结束弹 mako 通知 |
+| `jethrokuan/z` | 目录跳转 `z Downloads` |
+
+**配色随主题切换**：每个预设目录的 `fish-colors.fish` 会被写入 `~/.config/fish/config.fish`
+中 `# >>> FISH-COLORS` 标记块，`switch-theme` 时自动替换。
+
+fish 不读 `/etc/profile.d`，所以代理和 PATH 在 `~/.config/fish/config.fish` 里单独配置。
 
 ## waybar 模块
 

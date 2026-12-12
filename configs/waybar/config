@@ -1,0 +1,88 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 6,
+  "modules-left": [
+    "sway/workspaces",
+    "sway/mode"
+  ],
+  "modules-center": [
+    "sway/window"
+  ],
+  "modules-right": [
+    "mpris",
+    "bluetooth",
+    "pulseaudio",
+    "network",
+    "cpu",
+    "memory",
+    "custom/nightmode",
+    "clock",
+    "tray"
+  ],
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true
+  },
+  "sway/mode": {
+    "format": "  {}",
+    "max-length": 40
+  },
+  "sway/window": {
+    "format": "  {}",
+    "max-length": 50
+  },
+  "bluetooth": {
+    "format": "BT ON",
+    "format-disabled": "BT OFF",
+    "format-connected": "BT {num_connections}",
+    "tooltip-format": "{controller_alias}",
+    "on-click": "foot -e bluetoothctl"
+  },
+  "pulseaudio": {
+    "format": "VOL {volume:>3}%",
+    "format-muted": "MUTED",
+    "scroll-step": 5,
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "WIFI {essid}",
+    "format-ethernet": "ETH {ifname}",
+    "format-disconnected": "NET DOWN",
+    "tooltip-format": "{ifname}\n{gwaddr}",
+    "on-click": "foot -e nmtui"
+  },
+  "cpu": {
+    "format": "CPU {usage:>3}%",
+    "interval": 3
+  },
+  "memory": {
+    "format": "MEM {used:>4.1f}G",
+    "interval": 3
+  },
+  "clock": {
+    "format": "{:%H:%M  %m-%d}",
+    "tooltip-format": "{calendar}"
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 6
+  },
+  "mpris": {
+    "format": "{status_icon} {title}",
+    "format-paused": "{status_icon} {title}",
+    "max-length": 38,
+    "tooltip-format": "{player} · {title}",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next"
+  },
+  "custom/nightmode": {
+    "exec": "/home/liuliang/.local/bin/nightmode",
+    "interval": 30,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "pkill -USR1 -x gammastep"
+  }
+}

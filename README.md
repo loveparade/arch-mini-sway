@@ -114,6 +114,21 @@ fish 不读 `/etc/profile.d`，所以代理和 PATH 在 `~/.config/fish/config.f
 | `Super+Escape` | 锁屏 |
 | `Super+Shift+s` | 区域截图到剪贴板 |
 
+## 完整配置
+
+`configs/` 下是实际在用的主配置文件，可直接参考或替换：
+
+| 文件 | 说明 |
+|---|---|
+| `configs/sway/config` | Sway 主配置（含 THEME-BLOCK 标记块） |
+| `configs/waybar/config` | waybar 模块布局（JSON） |
+| `configs/foot/foot.ini` | foot 终端（含 FOOT-COLORS 标记块） |
+| `configs/fish/config.fish` | fish 基础配置（代理 / PATH / FISH-COLORS 块） |
+| `configs/bashrc-snippet.sh` | `.bashrc` 里切换到 fish 的片段 |
+
+> **关于敏感信息**：仓库里**不包含** VPN 凭据、`~/.config/wayvnc/config`（含密码）、
+> SSH 私钥等任何机密内容。所有配置文件在提交前都做过关键字扫描。
+
 ## 依赖
 
 ```bash

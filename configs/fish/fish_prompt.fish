@@ -24,6 +24,6 @@ function fish_prompt
 
     # 箭头
     set_color $fish_color_end
-    echo -n " ➜ "
+    echo -n " ➜  "
     set_color normal
 end

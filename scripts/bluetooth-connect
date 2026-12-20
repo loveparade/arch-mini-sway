@@ -1,0 +1,51 @@
+#!/bin/bash
+# 蓝牙设备连接菜单（wofi，可用键盘操作）
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/1000/bus}"
+
+notify() { command -v notify-send >/dev/null 2>&1 && notify-send -a "Bluetooth" "$1" "${2:-}"; }
+
+connect_device() {
+  local mac="$1" out
+  out=$(timeout 8 bluetoothctl connect "$mac" 2>&1)
+  if echo "$out" | grep -qi "Connection successful\|Connected: yes"; then
+    notify "蓝牙已连接" "$mac"; return 0
+  fi
+  out=$( (echo "agent NoInputNoOutput"; sleep 1; echo "pair $mac"; sleep 3; echo "trust $mac"; sleep 1; echo "connect $mac"; sleep 3; echo "quit") | timeout 12 bluetoothctl 2>&1 )
+  if echo "$out" | grep -qi "Connection successful\|Pairing successful"; then
+    notify "蓝牙已配对并连接" "$mac"; return 0
+  fi
+  notify "蓝牙连接失败" "$mac"
+  return 1
+}
+
+# 直接参数模式：bluetooth-connect <MAC>
+if [ $# -ge 1 ]; then
+  connect_device "$1"
+  exit $?
+fi
+
+while true; do
+  list=$(
+    bluetoothctl devices 2>/dev/null | while read -r _ mac name; do
+      info=$(bluetoothctl info "$mac" 2>/dev/null)
+      if echo "$info" | grep -q "Connected: yes"; then st="● 已连接"
+      elif echo "$info" | grep -q "Paired: yes"; then st="○ 已配对"
+      else st="○ 未配对"; fi
+      echo "$st  $name  $mac"
+    done
+  )
+  choice=$(printf '🔍 扫描新设备\n%s\n' "$list" | wofi --dmenu -i --width 620 --prompt "蓝牙设备" 2>/dev/null)
+  [ -z "$choice" ] && exit 0
+  case "$choice" in
+    *扫描*) bluetoothctl --timeout 8 scan on >/dev/null 2>&1; continue ;;
+  esac
+  mac=$(echo "$choice" | grep -oE '([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}' | tail -1)
+  [ -z "$mac" ] && exit 0
+  if echo "$choice" | grep -q "已连接"; then
+    bluetoothctl disconnect "$mac" >/dev/null 2>&1 && notify "已断开" "$mac"
+    exit 0
+  fi
+  connect_device "$mac"
+  exit $?
+done

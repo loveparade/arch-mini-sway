@@ -42,6 +42,14 @@ switch-theme deepsea    # 深海鲸
 
 脚本会自动：拷贝样式 → 套用字体 → 替换 sway 主题块 → 替换 foot 配色 → 重载 sway → 重启 waybar / mako。
 
+## 启动器与常用应用
+
+`wofi-favorites` 取代 `wofi --show drun`，只列出常用应用并显示图标：
+
+- 收藏列表：`~/.config/wofi/favorites`（每行一个 `.desktop` 文件 basename）
+- wofi 用 `img:<图标路径>:text:<应用名>` 语法显示图标，需 `--allow-images --parse-search`
+- 增删应用只需编辑 favorites 文件
+
 ## 配色来源
 
 两套主色都是从壁纸实际像素取样得到的：
@@ -65,6 +73,9 @@ switch-theme deepsea    # 深海鲸
 | `brightness` | DDC/CI 调显示器亮度（需 ddcutil） |
 | `nightmode` | 输出当前色温状态（供 waybar custom 模块用） |
 | `display-mode` | 输出当前显示模式（供 waybar custom 模块用） |
+| `bluetooth-connect` | wofi 蓝牙设备菜单（键盘操作；`Super+Shift+B`） |
+| `wofi-favorites` | wofi 常用应用启动器（带图标，读 `~/.config/wofi/favorites`） |
+| `vnc-macbook` | 用 Remmina 连接 MacBook 屏幕共享（`Super+Shift+M`） |
 
 ## fish shell
 
@@ -113,6 +124,8 @@ fish 不读 `/etc/profile.d`，所以代理和 PATH 在 `~/.config/fish/config.f
 | `Super+Shift+N` | 切换色温开关 |
 | `Super+Escape` | 锁屏 |
 | `Super+Shift+s` | 区域截图到剪贴板 |
+| `Super+Shift+B` | 蓝牙设备连接菜单（wofi） |
+| `Super+Shift+M` | VNC 连接 MacBook |
 
 ## 完整配置
 

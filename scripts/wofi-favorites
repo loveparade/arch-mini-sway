@@ -1,0 +1,47 @@
+#!/bin/bash
+# wofi 常用应用启动器（带图标）
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/1000}"
+export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
+
+FAV="$HOME/.config/wofi/favorites"
+ICON_LIST=$(find /usr/share/icons /usr/share/pixmaps "$HOME/.local/share/icons" -type f \( -name '*.png' -o -name '*.svg' -o -name '*.xpm' \) 2>/dev/null)
+
+resolve_icon() {
+  local icon="$1"
+  [ -z "$icon" ] && return
+  case "$icon" in
+    /*) [ -f "$icon" ] && echo "$icon"; return ;;
+  esac
+  echo "$ICON_LIST" | grep -E "/${icon}\.(png|svg|xpm)$" | head -1
+}
+
+declare -A EXEC_BY_NAME
+lines=()
+
+while IFS= read -r app; do
+  [ -z "$app" ] && continue
+  f=""
+  for d in "$HOME/.local/share/applications" /usr/share/applications; do
+    [ -f "$d/$app.desktop" ] && f="$d/$app.desktop" && break
+  done
+  [ -z "$f" ] && continue
+  name=$(grep -m1 '^Name=' "$f" | cut -d= -f2-)
+  [ -z "$name" ] && continue
+  exec_line=$(grep -m1 '^Exec=' "$f" | cut -d= -f2- | sed -E 's/ ?%[a-zA-Z]//g')
+  icon=$(grep -m1 '^Icon=' "$f" | cut -d= -f2-)
+  icon_path=$(resolve_icon "$icon")
+  EXEC_BY_NAME["$name"]="$exec_line"
+  if [ -n "$icon_path" ]; then
+    lines+=("img:${icon_path}:text:${name}")
+  else
+    lines+=("text:${name}")
+  fi
+done < "$FAV"
+
+choice=$(printf '%s\n' "${lines[@]}" | wofi --dmenu --allow-images --parse-search -i --width 620 --prompt "应用")
+[ -z "$choice" ] && exit 0
+sel="${choice##*:text:}"
+exec_line="${EXEC_BY_NAME[$sel]}"
+[ -z "$exec_line" ] && exit 1
+cd "$HOME" 2>/dev/null
+setsid sh -c "$exec_line" >/dev/null 2>&1 &

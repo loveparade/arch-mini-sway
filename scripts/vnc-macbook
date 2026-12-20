@@ -1,0 +1,15 @@
+#!/bin/bash
+# 连接 MacBook 屏幕共享（Remmina，自动缩放适应窗口）
+# 用法: vnc-macbook [IP]
+HOST="${1:-liuliangdeMacBook-Pro-2.local}"
+FILE="$HOME/.local/share/remmina/macbook.remmina"
+mkdir -p "$(dirname "$FILE")"
+
+if [ -n "$1" ]; then
+  sed -i "s|^server=.*|server=$HOST:5900|" "$FILE"
+fi
+
+# 避免重复启动
+pgrep -x remmina >/dev/null && { swaymsg "[app_id=\"remmina\"] focus" 2>/dev/null || true; exit 0; }
+
+exec remmina -c "$FILE"

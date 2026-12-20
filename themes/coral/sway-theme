@@ -1,6 +1,6 @@
-client.focused          #e08b74 #17374f #f7e7e0 #e08b74 #17374f
+client.focused          #ffb38a #17374f #fff3e8 #ffb38a #ffb38a
 client.focused_inactive #2a4a66 #12324f #c9b2aa #2a4a66 #12324f
-client.unfocused        #1a3550 #0d2a44 #8f9bab #1a3550 #0d2a44
+client.unfocused        #143049 #0b2238 #7d8a9a #143049 #143049
 client.urgent           #f0b998 #3a2222 #2a1414 #f0b998 #3a2222
 gaps inner 5
 gaps outer 12
